@@ -26,7 +26,7 @@ git clone https://github.com/Foolish-Student/discord-message.git
 
 > **开关对当前浏览器配置中的所有匹配标签页生效。** 开启后，新打开或切换进入的服务器频道也会被记录。切走后，原频道就不再由该标签页监控。开启状态会保存，关闭弹窗不会暂停记录。请仅在获准记录的频道使用，并妥善保管导出的文件。
 
-面板统计的是已保存消息涉及的频道数，不能用来判断当前有多少标签页在线。
+面板按「服务器名 / #频道名」显示各频道的已存消息数，悬停可查看 ID。面板统计的是已保存消息涉及的频道数，不能用来判断当前有多少标签页在线。
 
 ## 数据和导出
 
@@ -35,6 +35,8 @@ git clone https://github.com/Foolish-Student/discord-message.git
 ```json
 [
   {
+    "guildName": "示例服务器",
+    "channelName": "general",
     "guild": "1200000000000000000",
     "channel": "1300000000000000000",
     "id": "1400000000000000000",
@@ -45,6 +47,7 @@ git clone https://github.com/Foolish-Student/discord-message.git
 ]
 ```
 
+- `guildName` 和 `channelName` 来自页面侧栏，按 ID 保存最近识别到的名称。升级后开启记录并重新访问对应频道，旧消息在导出时也会带上名称。若侧栏折叠或页面结构变化导致无法识别，面板显示 ID，导出名称为 `null`。
 - `guild`、`channel`、`id` 分别是服务器、频道和消息 ID。请按字符串处理，避免大整数精度丢失。
 - `time` 和 `author` 来自页面中的时间和作者元素。连续消息可能省略这些元素，此时值为 `null`。
 - `text` 是正文纯文本。相同频道和消息 ID 的记录会覆盖更新，不保留编辑历史。Discord 上删除消息不会自动删除本地副本。

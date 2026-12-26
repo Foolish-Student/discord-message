@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Discord 多频道本地记录",
-  "version": "1.0",
+  "version": "1.1",
   "permissions": ["storage"],
   "action": {"default_popup":"popup.html"},
   "content_scripts": [{"matches":["https://discord.com/channels/*"],"js":["watch.js"]}]
